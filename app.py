@@ -70,6 +70,21 @@ def get_total():
     return jsonify({
         "total_expense": round(total, 2)
     })
+# Delete Expense
+@app.route("/delete/<int:expense_id>", methods=["DELETE"])
+def delete_expense(expense_id):
+
+    for expense in expenses:
+        if expense["id"] == expense_id:
+            expenses.remove(expense)
+
+            return jsonify({
+                "message": "Expense deleted successfully"
+            })
+
+    return jsonify({
+        "error": "Expense not found"
+    }), 404
 
 
 # Category-wise Summary
